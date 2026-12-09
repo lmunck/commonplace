@@ -12,9 +12,9 @@ principles are agreed (D-013). The existing-tools review
 (`docs/research/existing-tools.md`) and the feasibility check of combining
 them (`docs/research/feasibility.md`) are recorded, with hands-on tests. The
 verdict, SilverBullet 3 + Gitea with a thin built layer, is proposed as
-D-015 (superseding D-014) and awaits the owner. Nothing is designed or built
+D-015 (superseding D-014), amended by D-016, and awaits the owner. Nothing is designed or built
 yet. The working order is: success criteria → design principles → decisions
-→ design → build. Do not start a design until D-015 is decided.
+→ design → build. Do not start a design until D-015 and D-016 are decided.
 
 ## Where knowledge lives
 
