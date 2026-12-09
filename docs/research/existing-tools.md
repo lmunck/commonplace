@@ -82,9 +82,15 @@ and each space gives each account read, write or no access.
 
 - ✔ Edits by two people in the same interval became separate commits, each
   with the right author's name and email.
-- ✘ Commits are made on a timer (30 seconds to 5 minutes), not per save. When
-  two people edited the *same* page within one interval, the commit went to
-  the second person and the first person's version is not in history.
+- ✘ History is made on a timer (30 seconds to 5 minutes), not per save. The
+  editor saves every few seconds of typing and each save reaches the server
+  as a separate write with the person's identity, but the server does not
+  record it; every interval it takes one snapshot of the folder into git
+  and names each changed page after one person. Tested with two people
+  typing on the same page at once: the page kept both people's text (the
+  editor merges them live), but history held one entry, credited to Alice,
+  containing Bob's line too. Nothing is lost from the page; what is lost is
+  each save as its own entry and who made it. That breaks D-012.
 - ✔ Git sync pushed people's commits to a remote with their names, and pulled
   changes merged on the remote into the editor within a minute.
 - ✔ A clash between an edit in the editor and a change merged on the remote

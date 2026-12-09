@@ -66,7 +66,7 @@ flowchart LR
 | SC-04 any MCP agent | ◐ git-shaped | ● | Commonplace MCP |
 | SC-05 context in a budget | ○ | ● | Commonplace MCP with a link-aware index |
 | SC-06 no back door | ◐ | ● | Agents never get SilverBullet write access |
-| SC-07 every edit, with who | ◐ | ◐ to ● | Timer commits: see gap 1 |
+| SC-07 every edit, with who | ◐ | ● | Save recorder: see gap 1 |
 | SC-08 AI changes are proposals | ● | ● | Gitea branch protection |
 | SC-09 review without git | ○ | ● | Review screen |
 | SC-10 no silent loss | ◐ | ● | Merge guard: see gap 3 |
@@ -83,7 +83,7 @@ flowchart LR
 
 | # | Gap | Options | Lean | Size |
 |---|---|---|---|---|
-| 1 | SilverBullet commits on a timer (30 seconds at best). Two people editing one page inside that window lose the first person's version and attribution. Conflict resolutions are signed "SilverBullet". | Accept for v1; propose per-save commits upstream; or patch it ourselves | Accept, and raise it upstream | S |
+| 1 | SilverBullet snapshots the folder into git on a timer (30 seconds at best) instead of recording each save. Two people on one page within that window share one history entry under one name; conflict resolutions are signed "SilverBullet". The page text itself is kept. | (a) A save recorder in front of SilverBullet: every save already arrives as one write with the person's identity, so commit each one, with its author, before passing it on. (b) Ask upstream for commit-per-save. (c) Per-person branches (rejected: turns every edit into a merge). (d) Otter Wiki, which already commits per save (fallback). | (a) now, (b) in parallel; never accept merged entries (D-012) | S |
 | 2 | gitea-mcp is a developer tool: 48 tools, some destructive, no note search, links or backlinks. SilverBullet's own MCP writes directly and needs write access. | Build a thin Commonplace MCP: search, read with backlinks, context within a budget, propose, see my proposals. Reads from the files, writes only as proposals through Gitea | Build | M |
 | 3 | Merging a proposal while a person edits the same page pauses sync for the whole space. | A merge guard that brings the proposal up to date and merges only when the space is in sync; or apply approved changes through SilverBullet's revision-checked write instead of a git merge | Try the merge guard first | S |
 | 4 | Gitea's review page speaks git and once dismissed an approval as stale. | Build a review screen: proposals as suggested changes to the rendered page, with approve, reject and comment, acting as the signed-in person through Gitea | Build; Gitea's own page is the stopgap | M to L |

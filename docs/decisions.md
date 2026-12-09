@@ -19,6 +19,7 @@ Append-only. Never rewrite an entry; supersede it with a new one.
 | D-013 | 2026-12-09 | Success criteria and design principles agreed |
 | D-014 | 2026-12-09 | Gate SC-00: no tool passes; compose, build only the bridge (proposed) |
 | D-015 | 2026-12-09 | Gate SC-00 after hands-on tests: SilverBullet 3 + Gitea, build MCP and review (proposed, supersedes D-014) |
+| D-016 | 2026-12-09 | Every save is its own history entry; Commonplace records saves (proposed, amends D-015) |
 
 ## D-001 — Project knowledge lives in this repository
 
@@ -166,4 +167,19 @@ than built from scratch. The shortlist changes:
   people to one page within about 30 seconds are attributed to the second.
 - **An area is a space and a repository.** Per-folder access inside one is
   not offered.
+
+## D-016 — Every save is its own history entry; Commonplace records saves
+
+**Date:** 2026-12-09 · **Status:** proposed, awaiting the owner · amends D-015
+
+D-015 proposed accepting SilverBullet's timer-based history for v1. That
+conflicts with D-012 (every edit is kept), as the owner pointed out. A
+second test showed the page text is never lost when two people edit at
+once, but history merges their saves into one entry under one name.
+Commonplace therefore records each save itself: every save already reaches
+the SilverBullet server as one write carrying the person's identity, so a
+small recorder in front of it commits each save with its author before the
+write goes through. Commit-per-save is also requested upstream. Two
+people's changes are never combined in one history entry. The rest of
+D-015 is unchanged.
 
