@@ -7,12 +7,12 @@ for what has been decided.
 
 ## Status
 
-**Phase 2: design principles.** Success criteria are in draft 2 and design
-principles in draft 1, both awaiting the owner's agreement. Nothing is
-designed or built yet. The working
+**Phase 3: the gate (SC-00).** Success criteria and design principles are
+agreed (D-013). Next is a review of existing tools against them, before any
+design. Nothing is designed or built yet. The working
 order is: success criteria → design principles → decisions → design → build.
-Do not propose a technical design, stack or product choice until the criteria
-are agreed and the principles derived from them.
+Do not propose a technical design, stack or product choice until the
+existing-tools review (SC-00) is done and recorded.
 
 ## Where knowledge lives
 

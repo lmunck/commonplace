@@ -14,6 +14,9 @@ Append-only. Never rewrite an entry; supersede it with a new one.
 | D-008 | 2026-12-09 | Non-markdown documents: three roles, explored before decided |
 | D-009 | 2026-12-09 | Adopt before build |
 | D-010 | 2026-12-09 | One vault is one library, whatever it is used for |
+| D-011 | 2026-12-09 | The backup remote is read-only |
+| D-012 | 2026-12-09 | People edit directly; every edit stays in history |
+| D-013 | 2026-12-09 | Success criteria and design principles agreed |
 
 ## D-001 — Project knowledge lives in this repository
 
@@ -97,3 +100,27 @@ Adds the gate SC-00.
 A vault is one library, used by one person or a team. Whether it holds a
 project, process documentation or policies must make no difference to the
 software. Shapes principle P8.
+
+## D-011 — The backup remote is read-only
+
+**Date:** 2026-12-09 · **Status:** decided by the owner
+
+Follows D-007. Nobody edits the vault through the backup remote. Anything
+that lands there anyway is brought in as a proposal, never merged silently.
+
+## D-012 — People edit directly; every edit stays in history
+
+**Date:** 2026-12-09 · **Status:** decided by the owner
+
+People with edit rights change the vault directly; an area such as policies
+can require review for everyone. Whatever the path, version history is
+retained at all times: every edit by a person or an agent is kept, and
+history is never rewritten. Shapes SC-07 and principle P3a.
+
+## D-013 — Success criteria and design principles agreed
+
+**Date:** 2026-12-09 · **Status:** decided by the owner
+
+The owner agreed success criteria draft 2 (with D-012 folded into SC-07) and
+design principles draft 1 (with P3a added). SC-18 to SC-20 remain
+exploratory. Next is the gate SC-00: a review of existing tools.

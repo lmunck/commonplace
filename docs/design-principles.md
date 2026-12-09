@@ -1,7 +1,6 @@
 # Design principles
 
-*Draft 1, 2026-12-09. Derived from success criteria draft 2. Every principle
-is **draft** until the owner agrees it.*
+*Agreed 2026-12-09 (D-013). Derived from the agreed success criteria.*
 
 A principle is a rule for choosing between design options. It does not pick a
 technology. When two options both meet the criteria, the principles decide.
@@ -13,6 +12,7 @@ flowchart TB
     P1[P1 Plain files, plain git]
     P2[P2 One source, two readers]
     P3[P3 People authorize, AIs propose]
+    P3a[P3a History is permanent]
   end
   subgraph Experience
     P4[P4 Git is plumbing, not UI]
@@ -49,6 +49,10 @@ skip this. *Serves SC-06, SC-08, D-006.*
 branch, commit or merge. A proposal is shown as suggested changes to a page,
 history as "who changed what, when". Review must be quick enough to keep up
 with the agents. *Serves SC-01, SC-09, D-005.*
+
+**P3a. History is permanent.** Every edit, direct or approved, by a person
+or an agent, lands in version history. No path saves a change outside it,
+and history is never rewritten. *Serves SC-07, D-012.*
 
 **P5. Same rules for every actor.** People and agents each have an identity,
 the same per-area permissions and the same entry in history. An agent is a

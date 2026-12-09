@@ -1,8 +1,7 @@
 # Success criteria
 
-*Draft 2, 2026-12-09. Revised from the owner's answers (D-004 to D-010).
-Every criterion is **draft** until the owner agrees it; SC-18 to SC-20 are
-**exploratory**, because the owner wants to know the complexity first.*
+*Agreed 2026-12-09 (D-013). SC-18 to SC-20 stay **exploratory**: agreed as
+direction, to be confirmed once their complexity is known.*
 
 A criterion says what must be true for the vault to count as a success, and
 how we would check it. It says nothing about how to build it. Agreed criteria
@@ -39,7 +38,7 @@ flowchart LR
 
 | ID | Criterion | How we check it |
 |---|---|---|
-| SC-07 | Every change records who made it (person or named agent), when, and why. | Pick any line in any note; its history answers all three. |
+| SC-07 | Every change, by a person or an agent, direct or approved, is kept in version history with who made it, when, and why. History is never rewritten or bypassed (D-012). | Pick any line in any note; its history answers all three, back to the note's first version. |
 | SC-08 | An AI's changes arrive as a proposal, never directly in the vault. A person sees what it changes, then approves or rejects it; only approval brings it in (D-006). | An agent with full write access cannot change the main vault without a person's approval. |
 | SC-09 | Reviewing proposals is fast enough that people keep doing it. | A reviewer clears 10 typical proposals in under 5 minutes, without git knowledge. |
 | SC-10 | Two editors (human or AI) working at once never silently lose each other's work. | A concurrent-edit test ends with both edits kept or an explicit conflict shown. |
@@ -74,14 +73,9 @@ flowchart LR
 | SC-19 | **Output documents.** A note can produce a Word or PDF output on demand. The output is never edited as a master (D-008). | Generate an output from a note; it matches the note. |
 | SC-20 | **Attachments and embeds.** Images, video and drawings (e.g. draw.io, Excalidraw) show inline in a page and travel with the vault in backup and restore (D-008). | Restore a vault with embeds; every embed still shows. |
 
-## Open questions
+## Settled questions
 
-1. **Can anyone write to the backup remote?** Under D-007 the remote is a
-   copy. An edit made directly on GitHub (as your answers were) would then
-   conflict with the master. Recommendation: the remote is read-only by
-   convention, and anything that lands there anyway comes in as a proposal.
-2. **Do people's edits also need approval?** D-006 covers AI edits.
-   Recommendation: people with edit rights change the vault directly; an
-   area can require review for everyone, e.g. policies.
-3. **Out of scope unless you say otherwise:** mobile and offline editing,
-   real-time co-editing (Google Docs style).
+Edits made directly on the backup remote are not accepted as changes
+(D-011). People's own edits go straight in, an area can require review for
+everyone, and every edit is kept in version history (D-012). Mobile and
+offline editing and real-time co-editing are out of scope for now.
