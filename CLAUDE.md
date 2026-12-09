@@ -7,15 +7,20 @@ for what has been decided.
 
 ## Status
 
-**Phase 3: the gate (SC-00), under pressure test.** Success criteria and
-design principles are agreed (D-013). The existing-tools review
-(`docs/research/existing-tools.md`) and the feasibility check
-(`docs/research/feasibility.md`) are recorded, with hands-on tests. Their
-verdict, SilverBullet 3 + Gitea with a thin built layer, is proposed as
-D-015, amended by D-016. The owner keeps both open until the gaps in
-`docs/research/pressure-test.md` are closed. No prototype and no design
-until then. The working order is: success criteria → design principles →
-decisions → design → build.
+**Phase 3: the gate (SC-00), under pressure test. Paused by the owner on
+2026-12-09.** Success criteria and design principles are agreed (D-013). The
+existing-tools review (`docs/research/existing-tools.md`) and the
+feasibility check (`docs/research/feasibility.md`) are recorded, with
+hands-on tests. Their verdict, SilverBullet 3 + Gitea with a thin built
+layer, is proposed as D-015, amended by D-016; both stay open. The desk
+checks in `docs/research/pressure-test.md` found that D-016's mechanism must
+move inside SilverBullet and added XWiki as a contender.
+
+To resume: get the owner's answers to questions A to E in
+`pressure-test.md`, then run the hands-on tests there (existing tools only,
+XWiki included). No prototype and no design until the gaps are closed. The
+working order is: success criteria → design principles → decisions →
+design → build.
 
 ## Where knowledge lives
 
