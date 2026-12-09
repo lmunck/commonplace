@@ -1,174 +1,180 @@
 # Existing tools review (SC-00)
 
-*2026-12-09. The gate SC-00 (D-009): does an established tool already meet the
-agreed criteria, and where tools cover part of them, what should we build on?
-Verdict proposed as D-014; the owner decides.*
+*First pass 2026-12-09 from documentation (D-014). Second pass the same day
+with hands-on tests of the shortlisted tools, which changed the shortlist
+(D-015). The owner decides. How the pieces would fit together is in
+`feasibility.md`.*
 
-## Verdict in one paragraph
+## Verdict
 
-**No existing tool passes the gate, so the project is not obsolete. But it
-should not be built from scratch either: compose.** Every candidate fails on
-the same core, the combination of SC-08 (an AI's changes arrive as a proposal)
-and SC-09 (a person reviews it without knowing git), and most also fail SC-15
-(per-area access that binds agents too). The tools that are good at the
-human experience (Obsidian, SilverBullet, Outline) let agents write straight
-into the vault. The tools that are good at review (Forgejo, GitHub, Azure
-DevOps) are developer tools that fail SC-01 for a non-technical person. The
-recommendation is a thin Commonplace layer, the review experience, the MCP
-server and the policy rules, on top of adopted parts: a self-hosted git
-server for history, branches, identity and backup mirroring, and an
-established markdown editor for writing.
+**No existing tool passes the gate, so the project is not obsolete. Most of
+it can be assembled from two established tools; what is left to build is
+small.** Every candidate fails on the same core: SC-08 (an AI's changes
+arrive as a proposal) together with SC-09 (a person reviews it without
+knowing git). The tools that are good for people let agents write straight
+into the vault. The tools that are good at review are developer tools.
+
+The second pass found that SilverBullet 3.0, released on 2026-11-26, covers
+far more than the first pass credited: git-backed history attributed to each
+person, sync with a git remote, its own MCP server, OIDC and per-space
+access. It is now the shortlisted base for the people side, with Gitea as
+the proposal and review engine behind it.
+
+## How the review was done
+
+| Pass | What | Tools |
+|---|---|---|
+| Documentation | Docs, changelogs and release notes, as of 2026-12-09 | All fourteen |
+| Hands-on | Ran in Docker in a sandbox and tested the criteria that separate them | SilverBullet 3.0.1, Gitea 28.4, gitea-mcp 1.13, Otter Wiki 2 |
+
+Forgejo could not be pulled in the sandbox (its registry was not reachable),
+so Gitea, the project Forgejo forked from, stood in for it. Every feature
+tested exists in both. The hands-on results are marked ✔ (passed) or ✘
+(failed) in the notes below.
 
 ## Candidates
-
-Fourteen tools in six groups. Dendron is listed but not rated: it has been
-in maintenance mode since February 2023.
 
 | Group | Tools | What they are |
 |---|---|---|
 | Desktop note apps | Obsidian (+ obsidian-git, Headless, community MCP servers), Logseq (DB version), Foam, Dendron | The usability bar, but apps on a device, not a shared server |
-| Git-backed web wikis | SilverBullet v2, Otter Wiki, Gollum, Wiki.js | Browser editing; files or git underneath |
+| Git-backed web wikis | SilverBullet 3, Otter Wiki, Gollum, Wiki.js | Browser editing; files or git underneath |
 | Database-backed team wikis | Outline, Docmost, BookStack | Polished team wikis; content lives in a database |
-| Self-hosted git platforms | Forgejo / Gitea (+ official `gitea-mcp`) | History, branches, review, identity; developer UI |
-| Hosted git platforms | GitHub, Azure DevOps (repo, wiki, MCP) | Same, but the remote would be the master |
-| AI-memory and git CMS | Basic Memory, Decap CMS (editorial workflow) | One piece each: agent access, or non-git review |
+| Self-hosted git platforms | Gitea / Forgejo (+ official `gitea-mcp`) | History, branches, review, identity; developer UI |
+| Hosted git platforms | GitHub, Azure DevOps | Same, but the remote would be the master |
+| AI memory and git CMS | Basic Memory, Decap CMS (editorial workflow) | One piece each: agent access, or review without git words |
+
+Dendron is not rated: it has been in maintenance mode since February 2023.
 
 ## Criteria matrix
 
-● meets it · ◐ partly, or only with add-ons · ○ does not
+● meets it · ◐ partly, or only with add-ons · ○ does not · **bold** = tested hands-on
 
-| Criterion | Obsidian | Logseq DB | Foam | SilverBullet v2 | Otter Wiki | Gollum | Wiki.js | Outline | Docmost | BookStack | Forgejo + MCP | GitHub / ADO | Basic Memory | Decap CMS |
+| Criterion | Obsidian | Logseq DB | Foam | **SilverBullet 3** | **Otter Wiki** | Gollum | Wiki.js | Outline | Docmost | BookStack | **Gitea + MCP** | GitHub / ADO | Basic Memory | Decap CMS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | SC-01 easy in a browser | ◐ app only | ◐ app only | ○ | ● | ◐ | ◐ | ● | ● | ● | ◐ | ○ | ○ | ○ | ◐ |
 | SC-02 links, backlinks, safe rename | ● | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ● | ○ |
-| SC-03 one source for both readers | ● | ○ | ● | ● | ● | ● | ◐ | ○ | ○ | ○ | ● | ● | ● | ● |
-| SC-04 any MCP agent | ◐ community | ○ | ◐ | ◐ community | ○ | ○ | ○ | ● built in | ◐ community | ○ | ● official | ● official | ● native | ○ |
-| SC-05 context in a token budget | ◐ | ○ | ○ | ◐ | ○ | ○ | ○ | ◐ | ○ | ○ | ○ | ◐ | ● | ○ |
-| SC-07 every edit in history, with who | ◐ | ○ | ◐ | ○ | ● | ● | ◐ | ◐ | ◐ | ◐ | ● | ● | ○ | ● |
-| SC-08 AI changes are proposals | ○ | ○ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ● | ○ | ● |
-| SC-09 review without git knowledge | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ◐ | ○ | ● |
-| SC-11 plain markdown in plain git | ● | ○ | ● | ◐ no git | ● | ● | ◐ mirror | ○ | ○ | ○ | ● | ● | ◐ no git | ● |
-| SC-12 container master, remote backup | ◐ | ○ | ◐ | ◐ | ● | ◐ | ◐ | ○ | ○ | ○ | ● | ○ remote is master | ○ | ◐ |
-| SC-14 sign-in provider of choice | ○ | ○ | ○ | ● OIDC | ◐ proxy | ◐ proxy | ● | ● | ● | ● | ● | ◐ fixed | ○ | ◐ |
-| SC-15 per-area access, agents too | ○ | ○ | ○ | ◐ per space | ○ | ○ | ◐ | ● | ◐ | ● | ◐ per repo | ◐ per repo | ○ | ○ |
-| SC-17 small container, fast install | ◐ beta | ○ | ◐ | ● | ● | ● | ◐ | ◐ | ◐ | ● | ● | n/a | ● | ● |
+| SC-03 one source for both readers | ● | ○ | ● | **●** | **●** | ● | ◐ | ○ | ○ | ○ | **●** | ● | ● | ● |
+| SC-04 any MCP agent | ◐ community | ○ | ◐ | **●** built in | **○** | ○ | ○ | ● built in | ◐ community | ○ | **●** official | ● official | ● native | ○ |
+| SC-05 context in a token budget | ◐ | ○ | ○ | ◐ | ○ | ○ | ○ | ◐ | ○ | ○ | **○** | ◐ | ● | ○ |
+| SC-07 every edit in history, with who | ◐ | ○ | ◐ | **◐** | **●** | ● | ◐ | ◐ | ◐ | ◐ | **●** | ● | ○ | ● |
+| SC-08 AI changes are proposals | ○ | ○ | ◐ | **○** | ○ | ○ | ○ | ○ | ○ | ○ | **●** | ● | ○ | ● |
+| SC-09 review without git knowledge | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | **◐** | ◐ | ○ | ● |
+| SC-10 no silent loss of work | ◐ | ◐ | ◐ | **◐** | ◐ | ◐ | ◐ | ● | ● | ◐ | **●** | ● | ○ | ● |
+| SC-11 plain markdown in plain git | ● | ○ | ● | **●** | **●** | ● | ◐ mirror | ○ | ○ | ○ | **●** | ● | ◐ no git | ● |
+| SC-12 container master, remote backup | ◐ | ○ | ◐ | **●** | ● | ◐ | ◐ | ○ | ○ | ○ | **●** | ○ remote is master | ○ | ◐ |
+| SC-14 sign-in provider of choice | ○ | ○ | ○ | ● OIDC | **◐** proxy | ◐ proxy | ● | ● | ● | ● | ● | ◐ fixed | ○ | ◐ |
+| SC-15 per-area access, agents too | ○ | ○ | ○ | **◐** per space | ○ | ○ | ◐ | ● | ◐ | ● | **◐** per repo | ◐ per repo | ○ | ○ |
+| SC-17 small container, fast install | ◐ beta | ○ | ◐ | **●** | **●** | ● | ◐ | ◐ | ◐ | ● | **●** | n/a | ● | ● |
 
-SC-06, SC-10, SC-13, SC-16 and SC-18 to SC-20 do not separate the candidates
-much and are left out of the matrix; the notes below mention them where they
-matter. Ratings are from each tool's documentation and release notes as of
-this date, not from hands-on tests. A design spike should confirm the
-shortlisted ones.
+SC-06, SC-13, SC-16 and SC-18 to SC-20 do not separate the candidates much
+and are left out. Unbolded ratings come from documentation only.
 
-## What each group teaches us
+## The tools, one by one
 
-**Obsidian** is the bar for a reason: links, backlinks, rename and plugins all
-work, and the files are plain. But it is an app on a device, not a shared
-server. Obsidian Headless (open beta) syncs a vault to a server through
-Obsidian Sync, and community MCP servers give agents access, yet every write
-lands directly in the vault. obsidian-git commits on a timer under one
-identity, so history says "the vault changed", not who changed it. Keeping
-the vault Obsidian-readable stays a goal (SC-11); Obsidian itself cannot be
-the server.
+### Tested hands-on
 
-**Logseq** is moving to a SQLite database with a one-way markdown mirror
-(two-way still in development as of May 2026). That breaks P1 and SC-11.
-**Foam** (VS Code) is plain files and git, but needs developer skills.
-**Dendron** is in maintenance mode.
+**SilverBullet 3.0.1** (MIT, one main maintainer). A browser editor with
+Obsidian-like live preview, wikilinks, backlinks and link-safe rename (3.0
+fixed rename in folder moves and short links). A server holds several
+*spaces*, each a plain folder of markdown that is also a git repository.
+Accounts are local or OIDC (Google Workspace, Pocket ID, any OIDC provider),
+and each space gives each account read, write or no access.
 
-**SilverBullet v2** is the closest match for the people side: an
-Obsidian-like live-preview editor in the browser, wikilinks, backlinks and
-link-safe rename, a plain folder of markdown, OIDC and local accounts,
-per-space read/write roles, and a bearer-token API. Its gaps are exactly our
-core: no version history of its own (git only through a community plug that
-commits on a timer), no proposals, and MCP only from community servers.
+- ✔ Edits by two people in the same interval became separate commits, each
+  with the right author's name and email.
+- ✘ Commits are made on a timer (30 seconds to 5 minutes), not per save. When
+  two people edited the *same* page within one interval, the commit went to
+  the second person and the first person's version is not in history.
+- ✔ Git sync pushed people's commits to a remote with their names, and pulled
+  changes merged on the remote into the editor within a minute.
+- ✔ A clash between an edit in the editor and a change merged on the remote
+  was shown on the page as "This space / Remote repository / Keep both /
+  Edit manually", in plain words. ✘ Until someone resolved it, sync stopped
+  for the whole space, and the resolution was recorded as "SilverBullet",
+  not as the person who resolved it.
+- ✔ The built-in MCP server works with OAuth: each agent signs in as an
+  account, a person approves it and picks its spaces on a consent page, and
+  its commits carry that account's name. Its `write` and `edit` tools take a
+  revision, so an agent with a stale copy is refused instead of overwriting.
+- ✘ An agent's MCP edit lands directly in the vault. There is no proposal.
+- ✘ MCP is only offered for spaces the account can *write* to: an agent with
+  read-only access gets no MCP at all. So SilverBullet's MCP cannot be used
+  as a safe read-only channel with proposals going elsewhere.
+- ✔ A file changed on disk by another process was indexed and searchable
+  within seconds.
+- ✘ Through the raw file API, a write based on a stale copy silently
+  replaced a newer one. The browser client and MCP check revisions; the raw
+  API does not.
 
-**Otter Wiki** and **Gollum** get history right: every web edit is a git
-commit with its author, and Otter Wiki pushes to a remote out of the box and
-serves the repository over git HTTP. Both are small, MIT-licensed and easy
-to run. Neither has review, MCP, or per-area access, and sign-in is local or
-through a proxy header (so Entra or Google only through something like
-oauth2-proxy). Their editors are plainer than Obsidian.
+**Gitea 28.4 with the official gitea-mcp 1.13** (both MIT; Forgejo is the
+community fork with the same features).
 
-**Wiki.js** has a good editor and real SSO (Entra, Google, OIDC), but the
-database is the master and git is a synchronised mirror. Version 3.0 shipped
-on 2026-11-01 after four years and requires PostgreSQL 17; it is too new to
-build on.
+- ✔ With branch protection on `main`, the agent's direct write was refused,
+  it could create a branch, commit and open a pull request, and it could
+  neither approve nor merge its own pull request, nor delete the protection.
+- ✔ Force-push to `main` was refused even for an allowed pusher, so history
+  cannot be rewritten (P3a).
+- ✔ Every commit carries its author; the merge commit carries the approver.
+- ✔ A push mirror copied the repository one way to a second remote, the
+  shape of a GitHub or Azure DevOps backup (D-007, D-011).
+- ✘ The review is a developer pull-request page: branch, diff, merge.
+  Approvals were dismissed as stale once and had to be given again.
+- ✘ gitea-mcp exposes 48 tools, including package deletion and Actions
+  secrets. An agent needs perhaps six. It knows files, not notes: no link
+  graph, no backlinks, no note search.
+- ✘ Access is per repository. Branch protection can guard file patterns
+  from changes, but nothing hides a folder from a reader.
+
+**Otter Wiki 2** (MIT).
+
+- ✔ An edit made through proxy-header sign-in became its own commit, with
+  the person's name, email and edit message. Per-save history, exactly.
+- ✘ No API and no MCP; no backlinks page; access is wiki-wide.
+
+### From documentation
+
+**Obsidian** is the bar for a reason, but it is an app on a device, not a
+shared server. Obsidian Headless (open beta) syncs a vault to a server
+through Obsidian Sync, and community MCP servers give agents access, but
+every write lands directly, and obsidian-git commits on a timer under one
+identity. Keeping the vault Obsidian-readable stays a goal (SC-11).
+
+**Logseq** is moving to SQLite with a one-way markdown mirror (two-way still
+in development as of May 2026), which breaks P1. **Foam** needs VS Code
+skills. **Gollum** is close to Otter Wiki, with an older interface and no
+sign-in of its own. **Wiki.js** keeps the database as master and git as a
+mirror; 3.0 shipped on 2026-11-01 after four years and needs PostgreSQL 17.
 
 **Outline, Docmost and BookStack** are the best team experiences, with real
-SSO and per-collection or per-book access. Outline has had a built-in MCP
-server since 2026-02-18. All three store content in a database, offer
-markdown only as export, keep their own revision history rather than git,
-and let an agent write directly. Outline is under the Business Source
-License. They are what Commonplace would compete with in a company, not
-something to build on.
+SSO and fine-grained access, and Outline has had a built-in MCP server since
+2026-02-18. All three keep content in a database, offer markdown only as
+export, and let agents write directly. Outline is under the Business Source
+License. They are what Commonplace would compete with at work, not a base.
 
-**Forgejo** (or Gitea) has the whole governance core: every change is a
-commit with an author, branch protection stops anyone, agent or person, from
-writing to `main` without an approved pull request, push mirrors copy the
-repository one way to GitHub or Azure DevOps, OIDC sign-in works with Entra
-and Google, and the official `gitea-mcp` server lets an agent read files,
-create branches and open pull requests. It runs as one small container. Its
-gap is the person: the UI speaks git, the editor is a text box, and there
-are no backlinks. **GitHub and Azure DevOps** offer the same, but make the
-hosted remote the master, which D-007 rules out; they stay the backup
-targets.
+**GitHub and Azure DevOps** offer what Gitea offers, but make the hosted
+remote the master, which D-007 rules out. They remain the backup targets.
 
-**Basic Memory** is the best reference for SC-05: plain markdown with a
-SQLite index that rebuilds from the files (exactly P1), and MCP tools shaped
-for agents, including a context tool that walks links within a budget. It
-has no history, no review and, self-hosted, one user. **Decap CMS** proves
-P4 can be done: its editorial workflow puts each change on its own branch
-and shows it as Draft, In review and Ready, then publishes by merging, with
-no git words in sight. It is a website CMS, not a wiki.
+**Basic Memory** is the reference for SC-05: plain markdown with an index
+rebuilt from the files, and agent tools shaped around notes, including a
+context tool that follows links within a budget. No history or review.
+**Decap CMS** shows that P4 is achievable: each change is its own branch,
+shown as Draft, In review and Ready, and published by merging, with no git
+words. It is a website CMS, not a wiki.
 
-## Where the gap is
+## What changed from the first pass
 
-```mermaid
-flowchart LR
-  subgraph People["Good for people"]
-    O[Obsidian]
-    S[SilverBullet]
-    OL[Outline / Docmost]
-  end
-  subgraph Governance["Good for governance"]
-    F[Forgejo / GitHub / ADO]
-    OW[Otter Wiki / Gollum]
-  end
-  subgraph Agents["Good for agents"]
-    BM[Basic Memory]
-    OLM[Outline MCP]
-  end
-  GAP{{"Nobody: AI proposals that a non-technical person reviews,<br/>on plain git, with per-area rules for people and agents"}}
-  People -.-> GAP
-  Governance -.-> GAP
-  Agents -.-> GAP
-```
-
-The missing piece is the bridge in the vision: a place where an agent's
-change is held as a proposal, shown to a person as suggested changes to a
-page, and merged only on their word, with the same access rules for both.
-That is SC-08, SC-09 and SC-15 together, and it is small relative to
-everything around it.
-
-## Recommendation: compose, and build only the bridge
-
-| Part | Adopt or build | Shortlist | Why |
-|---|---|---|---|
-| History, branches, approval, identity, backup mirror | **Adopt** | Forgejo (Otter Wiki as a lighter fallback) | Meets SC-07, SC-08, SC-11, SC-12, SC-14 already; hidden behind Commonplace per P4 |
-| Editor and rendering | **Adopt, then decide** | SilverBullet v2 as base or reference; otherwise an established editor component | Closest to the Obsidian bar; its missing history is what the git layer supplies |
-| MCP server for agents | **Build, thin** | Tool shape borrowed from Basic Memory; writes become proposals | No existing MCP server turns writes into reviewable proposals |
-| Review experience | **Build** | Pattern from Decap's editorial workflow | The core gap (SC-09, P4) |
-| Per-area access for people and agents | **Build on the git server** | Forgejo teams and branch protection, mapped to areas | Git shares whole repositories; this is the hardest design question (tension P5/P1) |
-| Search and context index | **Adopt** | A rebuildable index over the files | P1; SC-05, SC-17 |
-
-The open design questions this hands to the next phase: whether an area maps
-to a folder or to a repository (SC-15), how a person's direct edit in the
-editor becomes a commit with their name (SC-07), and whether SilverBullet can
-be extended or only learned from.
+| Finding | First pass (docs) | Second pass (tested) |
+|---|---|---|
+| SilverBullet version | v2 | 3.0.1, released 2026-11-26 |
+| SilverBullet history | None of its own | Git commits per author, on a timer |
+| SilverBullet MCP | Community only | Built in, OAuth, but writes directly and needs write access |
+| SilverBullet backup | Partial | Git sync to a remote, tested both ways |
+| Engine for proposals | Forgejo, by docs | Gitea tested; Forgejo equivalent but untested |
+| Size of the build | Review, MCP, rules | Same, plus fixing the gaps in `feasibility.md` |
 
 ## Sources
 
-- SilverBullet: [v2 release](https://community.silverbullet.md/t/silverbullet-v2-released/3100), [authentication](https://v2.silverbullet.md/Authentication), [README](https://github.com/silverbulletmd/silverbullet), [community MCP server](https://mcpservers.org/servers/Ahmad-A0/silverbullet-mcp)
+- SilverBullet: [3.0 announcement](https://no.silverbullet.md/3), [changelog](https://docs.silverbullet.md/CHANGELOG), [authentication](https://v2.silverbullet.md/Authentication), [repository](https://github.com/silverbulletmd/silverbullet)
 - Otter Wiki: [configuration](https://otterwiki.com/Configuration), [repository](https://github.com/redimp/otterwiki)
 - Gollum: [repository](https://github.com/gollum/gollum)
 - Wiki.js: [3.0 release](https://byteiota.com/wikijs-3-release/), [git storage](https://docs.requarks.io/storage/git)

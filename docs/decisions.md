@@ -18,6 +18,7 @@ Append-only. Never rewrite an entry; supersede it with a new one.
 | D-012 | 2026-12-09 | People edit directly; every edit stays in history |
 | D-013 | 2026-12-09 | Success criteria and design principles agreed |
 | D-014 | 2026-12-09 | Gate SC-00: no tool passes; compose, build only the bridge (proposed) |
+| D-015 | 2026-12-09 | Gate SC-00 after hands-on tests: SilverBullet 3 + Gitea, build MCP and review (proposed, supersedes D-014) |
 
 ## D-001 — Project knowledge lives in this repository
 
@@ -141,4 +142,28 @@ backup mirroring (shortlist: Forgejo), adopts an established markdown editor
 bridge: the review experience, a thin MCP server whose writes become
 proposals, and per-area rules that bind people and agents alike. The
 shortlist is confirmed or changed by a design spike, not by this entry.
+
+## D-015 — Gate SC-00 after hands-on tests: SilverBullet 3 + Gitea, build MCP and review
+
+**Date:** 2026-12-09 · **Status:** proposed, awaiting the owner · supersedes D-014
+
+The owner asked for a closer look at each tool and at whether they can be
+combined. The shortlisted tools were run and tested in a sandbox
+(`docs/research/existing-tools.md`), and the combination was tested end to
+end (`docs/research/feasibility.md`). The verdict of D-014 stands: no tool
+passes, so the project is not obsolete, and it should be assembled rather
+than built from scratch. The shortlist changes:
+
+- **Editor for people: SilverBullet 3** (released 2026-11-26). It now keeps
+  git history attributed to each person, syncs with a git remote, shows
+  conflicts in plain words, and supports OIDC and per-space access.
+- **Proposals, history, approval and backup: Gitea** (Forgejo as the
+  alternative). Tested: agents cannot write to the vault, approve or merge
+  their own proposals, or rewrite history; the backup mirror works.
+- **Build:** a thin Commonplace MCP whose writes become proposals, a review
+  screen without git words, and a merge guard against conflicts.
+- **Accepted for v1:** SilverBullet commits on a timer, so edits by two
+  people to one page within about 30 seconds are attributed to the second.
+- **An area is a space and a repository.** Per-folder access inside one is
+  not offered.
 

@@ -8,11 +8,13 @@ for what has been decided.
 ## Status
 
 **Phase 3: the gate (SC-00), review done.** Success criteria and design
-principles are agreed (D-013). The existing-tools review is recorded in
-`docs/research/existing-tools.md`; its verdict, compose and build only the
-bridge, is proposed as D-014 and awaits the owner. Nothing is designed or
-built yet. The working order is: success criteria → design principles →
-decisions → design → build. Do not start a design until D-014 is decided.
+principles are agreed (D-013). The existing-tools review
+(`docs/research/existing-tools.md`) and the feasibility check of combining
+them (`docs/research/feasibility.md`) are recorded, with hands-on tests. The
+verdict, SilverBullet 3 + Gitea with a thin built layer, is proposed as
+D-015 (superseding D-014) and awaits the owner. Nothing is designed or built
+yet. The working order is: success criteria → design principles → decisions
+→ design → build. Do not start a design until D-015 is decided.
 
 ## Where knowledge lives
 
