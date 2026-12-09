@@ -91,6 +91,8 @@ and each space gives each account read, write or no access.
   editor merges them live), but history held one entry, credited to Alice,
   containing Bob's line too. Nothing is lost from the page; what is lost is
   each save as its own entry and who made it. That breaks D-012.
+  (The development version after 3.0.1 adds the others as co-authors of the
+  same entry; see `pressure-test.md`, gap 1.)
 - ✔ Git sync pushed people's commits to a remote with their names, and pulled
   changes merged on the remote into the editor within a minute.
 - ✔ A clash between an edit in the editor and a change merged on the remote

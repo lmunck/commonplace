@@ -66,3 +66,98 @@ flowchart LR
 5. Revise D-015 and D-016, or supersede them, with the results. The plan
    is solid when every tier 1 gap is closed and every tier 2 gap has a
    tested answer or an accepted risk.
+
+## Desk check results, 2026-12-09
+
+Desk checks only: SilverBullet's source and documentation (development
+version of 2026-12-09, after 3.0.1), and vendor documentation for the other
+tools. No tool tests and no Commonplace code.
+
+### Gap 1: recording every save. D-016's mechanism is wrong; the goal stands.
+
+- **A recorder in front of SilverBullet would record the wrong thing.** When
+  two people save the same page at once, the *server* merges them (a
+  three-way merge, word by word). What is written to disk is not what
+  either browser sent, so a recorder that commits request bodies would put
+  versions in history that never existed.
+- **It would also miss changes.** Agents (MCP) and scripts running in a space
+  write through other routes than the browser's.
+- **The right place already exists inside SilverBullet.** Its history engine
+  is told about every save on the server, from the browser, MCP or a script,
+  together with the signed-in account; only changes made outside it (another
+  editor on the folder) are recorded as "External". The engine then waits
+  for about 30 seconds of quiet and commits per author. The development
+  version now credits everyone who touched a page in that window, the first
+  as author and the rest as co-authors; 3.0.1 in the sandbox did not.
+- **So the gap is one setting:** commit each save instead of waiting for
+  quiet. The waiting time is already a parameter in the engine. Options:
+  ask the project to add an "every save" frequency (best), or carry a small
+  patch to an MIT-licensed Rust codebase (works, but a maintenance burden on
+  a project that moves fast).
+- **Volume is not a problem for git.** The editor saves at most every two
+  seconds while typing. History screens can still fold an editing burst
+  into one row, as SilverBullet's new Recent Changes view already does;
+  storage keeps every save.
+
+D-016 should be superseded once the owner has answered: the rule (two
+people's changes never share a history entry) stays, the mechanism moves
+from a recorder in front of SilverBullet to commit-per-save inside it.
+
+### Gap 3: "why" for a person's edit
+
+No tool asks for a reason per autosave. Wikipedia asks for an optional
+summary per save, Confluence an optional comment per published version, git
+a message per commit; Google Docs and Notion record who and when, with named
+versions as the closest thing to "why". SilverBullet records who and when
+only. A workable shape: a reason is required for agents and on every
+proposal, optional for people, with an editing burst able to carry one note.
+That changes SC-07's wording for people's own edits, so it is the owner's
+call (question B).
+
+### Gap 4: tools the first review missed
+
+| Tool | Proposals before change | Plain files in git, container master | Verdict |
+|---|---|---|---|
+| **XWiki + Change Request app** | ● Change requests with approvers, approval rules, diffs and conflict handling, self-hosted (LGPL). MCP server in beta since 2026-07 | ○ Pages and history live in a database | The closest match for SC-08 and SC-09 found so far, and the strongest argument against building. Fails P1 and SC-11. Worth a hands-on look |
+| GitBook | ● Agents work through change requests via its MCP | ○ Hosted only; git sync is to your repo, but GitBook is the master | Shows the review pattern; fails D-007 |
+| Notion | ◐ Agents can suggest edits for approval (AI add-on) | ○ Hosted database | Fails P1, D-007 |
+| Confluence + Rovo | ◐ Agent edits attributed "Claude with Annie" in history; agent replies are drafts; no proposal for page edits found | ○ Hosted database | Fails P1, D-007 |
+| SharePoint + Copilot | ◐ An MCP endpoint (preview) acts as the signed-in user; approvals and versioning exist as operations | ○ Microsoft 365 is the master | The default at a Microsoft shop; fails P1, D-007 |
+
+None of them passes, but XWiki's change requests reopen the question
+"build on a wiki that has review, or add review to a wiki that has git".
+It should be tested hands-on alongside the other tool tests.
+
+### Gap 7: content kept on devices
+
+By default SilverBullet copies every page into each browser that opens the
+space, so pages can be read and edited offline. Two controls exist: a person
+can tick "Shared computer" at sign-in (nothing kept, session ends with the
+browser), and an administrator can set `SB_DISABLE_SERVICE_WORKER` to keep
+nothing on any device, at the cost of offline use. Offline editing is out of
+scope anyway (success criteria, settled questions), so the work setting is
+simply "keep nothing on devices". This also removes the worry about loading
+10,000 pages into every browser (gap 6), though search speed still needs a
+test.
+
+### Found on the way: sign-in (gap 11)
+
+SilverBullet does not create accounts from the identity provider: an
+administrator adds each person and gives them spaces. Disabling someone in
+Entra or Google does not end a session that is already open in
+SilverBullet, which lasts up to 30 days unless the account is also disabled
+in SilverBullet. SC-14 ("a disabled account loses access at once") is
+therefore not met out of the box; account sync (gap 6 in `feasibility.md`)
+must also disable.
+
+### Where the plan stands after the desk checks
+
+| Gap | Status |
+|---|---|
+| 1 Recording every save | Answered: feasible inside SilverBullet, not in front of it. D-016 to be revised |
+| 2 Restore | Open: needs owner answer A and a sandbox test |
+| 3 "Why" for people | Narrowed to owner question B |
+| 4 Missed tools | Answered, with one new contender (XWiki) to test |
+| 7 Content on devices | Answered: one server setting |
+| 11 Sign-in | Partly answered: provisioning and disabling need the account sync |
+| 5, 6, 8, 9, 10, 12 | Open: sandbox tests, threat model, owner question D |
