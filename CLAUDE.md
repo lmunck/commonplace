@@ -7,12 +7,12 @@ for what has been decided.
 
 ## Status
 
-**Phase 3: the gate (SC-00).** Success criteria and design principles are
-agreed (D-013). Next is a review of existing tools against them, before any
-design. Nothing is designed or built yet. The working
-order is: success criteria → design principles → decisions → design → build.
-Do not propose a technical design, stack or product choice until the
-existing-tools review (SC-00) is done and recorded.
+**Phase 3: the gate (SC-00), review done.** Success criteria and design
+principles are agreed (D-013). The existing-tools review is recorded in
+`docs/research/existing-tools.md`; its verdict, compose and build only the
+bridge, is proposed as D-014 and awaits the owner. Nothing is designed or
+built yet. The working order is: success criteria → design principles →
+decisions → design → build. Do not start a design until D-014 is decided.
 
 ## Where knowledge lives
 

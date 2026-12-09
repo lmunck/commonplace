@@ -17,6 +17,7 @@ Append-only. Never rewrite an entry; supersede it with a new one.
 | D-011 | 2026-12-09 | The backup remote is read-only |
 | D-012 | 2026-12-09 | People edit directly; every edit stays in history |
 | D-013 | 2026-12-09 | Success criteria and design principles agreed |
+| D-014 | 2026-12-09 | Gate SC-00: no tool passes; compose, build only the bridge (proposed) |
 
 ## D-001 — Project knowledge lives in this repository
 
@@ -124,3 +125,20 @@ history is never rewritten. Shapes SC-07 and principle P3a.
 The owner agreed success criteria draft 2 (with D-012 folded into SC-07) and
 design principles draft 1 (with P3a added). SC-18 to SC-20 remain
 exploratory. Next is the gate SC-00: a review of existing tools.
+
+## D-014 — Gate SC-00: no tool passes; compose, build only the bridge
+
+**Date:** 2026-12-09 · **Status:** proposed, awaiting the owner
+
+The existing-tools review (`docs/research/existing-tools.md`) rated fourteen
+tools against the agreed criteria. None meets them: every one fails the
+combination of SC-08 and SC-09 (AI changes held as proposals that a
+non-technical person reviews), and most fail SC-15. The project is therefore
+not obsolete (D-009), but it should not be built from scratch. Commonplace
+adopts a self-hosted git server for history, branches, approval, identity and
+backup mirroring (shortlist: Forgejo), adopts an established markdown editor
+(shortlist: SilverBullet v2, as base or reference), and builds only the
+bridge: the review experience, a thin MCP server whose writes become
+proposals, and per-area rules that bind people and agents alike. The
+shortlist is confirmed or changed by a design spike, not by this entry.
+
