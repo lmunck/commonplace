@@ -66,20 +66,20 @@ These change the criteria themselves, so they come before any design.
 
 1. **Who is it for?** Personal (you, the home server), your team at work, or a
    product others could run? Entra ID points to work, the Mac mini points to
-   home. The answer changes SC-12 to SC-14 and how high the security bar is.
+   home. The answer changes SC-12 to SC-14 and how high the security bar is. - It should be usable for both an individual and a team at work. I.e. the EntraID option should only be that: an option. Other options could be Google login, or other auth providers.
 2. **Must the vault open in the Obsidian app too?** If yes, Obsidian's link
-   and folder conventions become a hard constraint (SC-10, SC-02).
+   and folder conventions become a hard constraint (SC-10, SC-02). - It is not a hard constraint, but it does put a requirement on the UI that it should be as easy to use as Obsidian.
 3. **Do AI edits go straight in, or wait for a person to approve them?** A
-   review step is safer but slower; it reshapes SC-06 and SC-08.
+   review step is safer but slower; it reshapes SC-06 and SC-08. - AI edits should go into a branch, and branches would require a human approval to be merged. No changes without human authorization should be allowed.
 4. **Where is the master copy?** The container, with GitHub or DevOps as a
-   backup, or the remote as the master with the container as a working copy?
+   backup, or the remote as the master with the container as a working copy? - The container is the master, the remote is the backup.
 5. **What about non-markdown documents?** "Bridge to traditional document
    management" may mean Word, PDF and PowerPoint files. Store them, convert
-   them, or leave them out?
+   them, or leave them out? - The approach I had in mind is that they can come in two formats: 1) As reference docs - I.e. masters for the markdown content, or 2) Output docs - I.e. output auto-generated from the markdown. However, I am also considering a plugin system, like Obsidian, where you can have attachments (video, images) or embeds (Draw.io, Excalidraw, etc.) where the data is in the page, but the drawing sits outside the app. I am open to suggestions though. This is a hard question to settle without knowing complexities.
 6. **Build, assemble or adopt?** Some existing tools cover parts of this.
    Should "clearly better than an existing tool for this need" be a criterion,
-   so we do not build what we could adopt?
-7. **One vault or many?** One shared vault, or one per person, team or project?
+   so we do not build what we could adopt? - This is idea stage. If a better tool exists, this project is obsolete. If an existing tools cover parts of this requirement and is established enough, let's build on it.
+7. **One vault or many?** One shared vault, or one per person, team or project? - One vault is one library. It can be used by one person or a team, but whether they use it for a project, process documentation, or policies, should be irrelevant.
 
 ## Gaps the draft does not cover yet
 
