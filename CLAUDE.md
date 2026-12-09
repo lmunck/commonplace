@@ -7,7 +7,9 @@ for what has been decided.
 
 ## Status
 
-**Phase 1: success criteria.** Nothing is designed or built yet. The working
+**Phase 2: design principles.** Success criteria are in draft 2 and design
+principles in draft 1, both awaiting the owner's agreement. Nothing is
+designed or built yet. The working
 order is: success criteria → design principles → decisions → design → build.
 Do not propose a technical design, stack or product choice until the criteria
 are agreed and the principles derived from them.
@@ -20,6 +22,8 @@ are agreed and the principles derived from them.
 - `docs/success-criteria.md`: what "done and good" means, with a status per
   criterion (draft, agreed, dropped). Change a criterion's status only on the
   owner's word.
+- `docs/design-principles.md`: rules for choosing between design options,
+  each traced to criteria and decisions.
 - `docs/decisions.md`: append-only log, `D-001`, `D-002`… Never rewrite an
   entry; add a new one that supersedes it.
 
